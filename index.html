@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>SAIF - Sistema Inteligente</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background-color: #f4f6f8;
+    }
+
+    header {
+      background-color: #1e3a5f;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      background-color: #2c5282;
+    }
+
+    nav button {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .aba {
+      display: none;
+      padding: 20px;
+    }
+
+    .ativa {
+      display: block;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #2c5282;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .resultado {
+      background: #e6fffa;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    .alerta {
+      color: red;
+      font-weight: bold;
+    }
+
+    .prioridade {
+      color: orange;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>SAIF - Sistema Inteligente</h2>
+</header>
+
+<nav>
+  <button onclick="abrirAba('relatar')">Relatar</button>
+  <button onclick="abrirAba('notificacoes')">Notificações</button>
+</nav>
+
+<!-- RELATAR -->
+<div id="relatar" class="aba ativa">
+
+  <div class="card" id="formRelato">
+    <h3>Relatar Falha</h3>
+
+    <label>Equipamento:</label>
+    <select>
+      <option>Torno</option>
+      <option>Fresa</option>
+      <option>Correia</option>
+    </select>
+
+    <label>Descrição:</label>
+    <textarea></textarea>
+
+    <button onclick="gerarChecklist()">Enviar Relato</button>
+  </div>
+
+  <div class="card" id="checklist" style="display:none;">
+    <h3>Checklist Inteligente</h3>
+
+    <label>Ruído anormal?</label>
+    <select><option>Sim</option><option>Não</option></select>
+
+    <label>Vibração excessiva?</label>
+    <select><option>Sim</option><option>Não</option></select>
+
+    <label>Aquecimento?</label>
+    <select><option>Sim</option><option>Não</option></select>
+
+    <button onclick="mostrarResultado()">Enviar Checklist</button>
+  </div>
+
+  <div class="card resultado" id="resultado" style="display:none;">
+    <h3>Resultado do Sistema</h3>
+
+    <p>✔ Diagnóstico gerado com base em dados e respostas</p>
+    <p>🚧 Equipe acionada</p>
+    <p>📦 Almoxarifado notificado</p>
+  </div>
+
+</div>
+
+<!-- NOTIFICAÇÕES (MANUTENÇÃO) -->
+<div id="notificacoes" class="aba">
+
+  <div class="card">
+    <h3>🔔 Notificação de Manutenção</h3>
+
+    <p class="alerta">
+      Solicitação de manutenção no Torno – Área 1
+    </p>
+
+    <hr>
+
+    <p><strong>📍 Localização:</strong> Setor de Usinagem – Linha A – Posição 03</p>
+
+    <p><strong>🧠 Diagnóstico do Sistema:</strong> 
+    Desgaste no rolamento principal com possível desalinhamento do eixo</p>
+
+    <p><strong>⚠️ Criticidade:</strong> Alta</p>
+
+    <p class="prioridade">⏱ Prioridade: Atendimento imediato</p>
+
+    <p>🚗 Equipe já acionada e em deslocamento</p>
+
+    <p>📦 Peças previstas: Rolamento + lubrificante industrial</p>
+
+  </div>
+
+</div>
+
+<script>
+function abrirAba(nome) {
+  let abas = document.getElementsByClassName("aba");
+  for (let i = 0; i < abas.length; i++) {
+    abas[i].classList.remove("ativa");
+  }
+  document.getElementById(nome).classList.add("ativa");
+}
+
+function gerarChecklist() {
+  document.getElementById("checklist").style.display = "block";
+}
+
+function mostrarResultado() {
+  document.getElementById("resultado").style.display = "block";
+}
+</script>
+
+</body>
+</html>
